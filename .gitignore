@@ -1,7 +1,43 @@
-node_modules
-.next
-.vercel
-.hallmark
-*.tsbuildinfo
+# dependencies
+node_modules/
+.pnp*
+.yarn/
+
+# next.js build output
+.next/
+out/
 next-env.d.ts
-.env*.local
+*.tsbuildinfo
+
+# vercel
+.vercel/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# AI agent / assistant files
+.claude/
+.claude-mem/
+.hallmark/
+.cursor/
+.windsurf/
+.aider*
+.codex/
+.gemini/
+.mcp.json
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+HANDOFF.md
+.agents/
+
+# logs and OS/editor junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+coverage/
