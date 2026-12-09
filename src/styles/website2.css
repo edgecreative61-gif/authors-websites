@@ -1,0 +1,23 @@
+/* Naomi Okafor: clear daylight, navy authority and one amber action; Plus Jakarta Sans + Source Serif 4; soft squares */
+[data-site="website2"]{
+  --bg:#f5f7fa;--surface:#ffffff;--ink:#12283d;--ink-soft:#33485d;--muted:#5b6c7d;--line:#d6dde5;--shadow:rgb(15 42 67 / .18);
+  --accent:#f0a93b;--accent-hover:#f6b958;--accent-ink:#1b2a3a;--accent-text:#0b5a8f;
+  --radius:8px;--radius-lg:14px;--head-weight:800;--maxw:72rem;
+  --cover-1-bg:#12283d;--cover-1-fg:#f5f7fa;--cover-1-ac:#f0a93b;
+  --cover-2-bg:#0b5a8f;--cover-2-fg:#f5f7fa;--cover-2-ac:#ffd68a;
+  --cover-3-bg:#e8edf3;--cover-3-fg:#12283d;--cover-3-ac:#0b5a8f;
+  --news-bg:#12283d;
+}
+[data-site="website2"] .display{letter-spacing:-.035em}
+[data-site="website2"] .h2-hero{background:var(--surface);border-bottom:1px solid var(--line)}
+[data-site="website2"] .hero-cover{display:grid;justify-items:center}
+[data-site="website2"] .hero-cover .cover{--cw:19rem;transform:rotate(2deg)}
+[data-site="website2"] .pillars{display:grid;gap:1.2rem}
+[data-site="website2"] .pillar{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.5rem;align-items:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.3rem;transition:border-color .15s ease,box-shadow .15s ease}
+[data-site="website2"] .pillar:hover{border-color:var(--accent);box-shadow:0 10px 26px var(--shadow)}
+[data-site="website2"] .cover{border-radius:6px}
+[data-site="website2"] .band{background:var(--surface);border-block:1px solid var(--line)}
+[data-site="website2"] .svc{border-top-color:var(--accent-text)}
+[data-site="website2"] .news{color:var(--bg)}
+[data-site="website2"] .news .h2,[data-site="website2"] .news .lede,[data-site="website2"] .news .muted,[data-site="website2"] .news .label{color:var(--bg)}
+[data-site="website2"] .news .input{background:var(--surface)}

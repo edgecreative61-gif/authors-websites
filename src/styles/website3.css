@@ -1,0 +1,38 @@
+/* Poppy Wren: warm storybook. cream paper, leaf green, tomato; Fredoka + Nunito; big round shapes */
+[data-site="website3"]{
+  --bg:#fff6e4;--surface:#ffe9bf;--ink:#2b3a2d;--ink-soft:#3e5040;--muted:#5d6e5f;--line:#e8d3a2;--shadow:rgb(90 60 10 / .22);
+  --accent:#e4572e;--accent-hover:#cf4a22;--accent-ink:#fffaf0;--accent-text:#b83d17;
+  --radius:999px;--radius-lg:28px;--head-weight:600;--maxw:70rem;--field:#fffdf6;
+  --cover-1-bg:#2f6b4f;--cover-1-fg:#fff6e4;--cover-1-ac:#ffd45e;
+  --cover-2-bg:#f2a93b;--cover-2-fg:#2b3a2d;--cover-2-ac:#e4572e;
+  --cover-3-bg:#9fd3c7;--cover-3-fg:#1f3a33;--cover-3-ac:#e4572e;
+  --news-bg:#2f6b4f;
+}
+[data-site="website3"]{font-size:1.125rem}
+[data-site="website3"] .display{letter-spacing:-.01em}
+[data-site="website3"] .h3-hero{text-align:center;background:var(--surface);border-radius:0 0 50% 50% / 0 0 5rem 5rem}
+[data-site="website3"] .h3-hero .hero-in{display:block}
+[data-site="website3"] .h3-hero .lede{margin-inline:auto}
+[data-site="website3"] .h3-hero .actions{justify-content:center}
+[data-site="website3"] .shelf{display:flex;justify-content:center;align-items:flex-end;gap:clamp(.8rem,3vw,2rem);margin-top:3rem}
+[data-site="website3"] .shelf-item{display:block;text-decoration:none;transition:transform .2s ease}
+[data-site="website3"] .shelf-item:nth-child(1){transform:rotate(-4deg)}
+[data-site="website3"] .shelf-item:nth-child(3){transform:rotate(4deg)}
+[data-site="website3"] .shelf-item:hover{transform:translateY(-8px) rotate(0)}
+[data-site="website3"] .shelf .cover{--cw:11.5rem}
+[data-site="website3"] .cover{border-radius:18px 18px 18px 18px}
+[data-site="website3"] .cover::before{display:none}
+[data-site="website3"] .cover-title{padding-left:0;font-size:1.55rem}
+[data-site="website3"] .cover-series,[data-site="website3"] .cover-author{padding-left:0}
+[data-site="website3"] .new-grid{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+@media (max-width:860px){[data-site="website3"] .new-grid{grid-template-columns:minmax(0,1fr)}[data-site="website3"] .shelf .cover{--cw:7.5rem}}
+[data-site="website3"] .band{background:var(--surface);border-radius:3rem}
+[data-site="website3"] .svc{border:3px dashed var(--accent);border-radius:var(--radius-lg);padding:1.4rem;background:var(--bg)}
+[data-site="website3"] .tags li,[data-site="website3"] .faq details{border-radius:var(--radius-lg)}
+[data-site="website3"] .facts{border-radius:var(--radius-lg)}
+[data-site="website3"] .input{border-radius:18px}
+[data-site="website3"] .btn{padding-inline:1.7rem}
+[data-site="website3"] .news{color:var(--bg);border-radius:3rem 3rem 0 0}
+[data-site="website3"] .news .h2,[data-site="website3"] .news .lede,[data-site="website3"] .news .muted,[data-site="website3"] .news .label{color:var(--bg)}
+[data-site="website3"] .news .btn-primary{background:#ffd45e;color:var(--ink)}
+[data-site="website3"] .hdr{border-bottom:3px solid var(--surface)}

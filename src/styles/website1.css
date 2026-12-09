@@ -1,0 +1,31 @@
+/* Elias Crane: dark courtroom noir. ink black, paper cream, one crimson signal; Newsreader + Archivo; square edges */
+[data-site="website1"]{
+  --bg:#14100d;--surface:#1d1814;--ink:#f1e9dc;--ink-soft:#d8cdbb;--muted:#a79a86;--line:#3a322a;--shadow:rgb(0 0 0 / .55);
+  --accent:#d2412f;--accent-hover:#e0533f;--accent-ink:#fff7f0;--accent-text:#ff8a73;
+  --radius:2px;--radius-lg:4px;--head-weight:600;--maxw:72rem;
+  --cover-1-bg:#8f1f17;--cover-1-fg:#fbeee2;--cover-1-ac:#f1b9a4;
+  --cover-2-bg:#1f3a4a;--cover-2-fg:#eaf2f4;--cover-2-ac:#e8c27a;
+  --cover-3-bg:#2a2622;--cover-3-fg:#f1e9dc;--cover-3-ac:#d2412f;
+  --news-bg:#8f1f17;
+}
+[data-site="website1"] .display{font-style:normal;font-weight:700}
+[data-site="website1"] .brand{font-style:italic;font-weight:600}
+[data-site="website1"] .h1-hero{background:linear-gradient(180deg,var(--surface),var(--bg));border-bottom:1px solid var(--line)}
+[data-site="website1"] .stack{position:relative;min-height:30rem}
+[data-site="website1"] .stack .cover{--cw:15rem;position:absolute}
+[data-site="website1"] .stack-1{left:0;top:4rem;z-index:3;transform:rotate(-4deg)}
+[data-site="website1"] .stack-2{left:5.5rem;top:2rem;z-index:2;transform:rotate(3deg)}
+[data-site="website1"] .stack-3{left:11rem;top:0;z-index:1;transform:rotate(8deg)}
+@media (max-width:1000px){[data-site="website1"] .stack .cover{--cw:11rem}[data-site="website1"] .stack{min-height:22rem}}
+@media (max-width:860px){[data-site="website1"] .stack{display:none}}
+[data-site="website1"] .files{margin-top:2rem;border-top:1px solid var(--line)}
+[data-site="website1"] .files li{display:grid;grid-template-columns:5rem minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding-block:1.8rem;border-bottom:1px solid var(--line)}
+[data-site="website1"] .files-n{font-family:var(--f-head),serif;font-size:3.4rem;line-height:1;color:var(--accent-text)}
+[data-site="website1"] .files .h3 a{text-decoration:none}
+[data-site="website1"] .files .h3 a:hover{text-decoration:underline}
+@media (max-width:700px){[data-site="website1"] .files li{grid-template-columns:3.5rem minmax(0,1fr)}[data-site="website1"] .files li>.link{grid-column:2}}
+[data-site="website1"] .quote-sec{background:var(--surface);border-block:1px solid var(--line)}
+[data-site="website1"] .quote{font-family:var(--f-head),serif;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;font-weight:500;font-style:italic;margin-bottom:1.2rem}
+[data-site="website1"] .news .btn-primary{background:var(--ink);color:var(--bg)}
+[data-site="website1"] .news .lede,[data-site="website1"] .news .muted{color:var(--ink)}
+[data-site="website1"] .news .input{background:var(--bg)}
