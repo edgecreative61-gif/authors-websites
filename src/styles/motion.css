@@ -1,0 +1,100 @@
+/* motion layer: every effect uses transform/opacity/translate only, and is gated behind no-preference reduced-motion.
+   Content is visible by default (no JS needed); scroll-reveal is a progressive enhancement. */
+.site{--shine:rgb(255 255 255 / .38);--ease:cubic-bezier(.22,.8,.24,1)}
+
+/* ---------- always-on polish (cheap, transition-based) ---------- */
+.nav a{position:relative;border-bottom:0!important}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.btn-primary{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,var(--shine) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s var(--ease)}
+.btn-primary:hover::after{transform:translateX(130%)}
+.cover{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.bcard-cover:hover .cover,.pillar:hover .cover,.shelf-item:hover .cover{transform:translateY(-8px) rotate(-1.5deg) scale(1.03);box-shadow:0 28px 50px var(--shadow)}
+.bcard,.svc,.pillar,.post{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s ease}
+.bcard:hover,.svc:hover{transform:translateY(-4px)}
+.post:hover{transform:translateX(6px)}
+.sec .h2::after{content:"";display:block;width:3.5rem;height:4px;background:var(--accent);margin-top:.7rem;transform-origin:left}
+.news .h2::after,.h3-hero .h2::after{display:none}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero{position:relative;overflow:clip}
+.hero-in{position:relative;z-index:1}
+.particles span{position:absolute;bottom:-1rem;width:var(--s,.5rem);height:var(--s,.5rem);border-radius:50%;background:var(--accent);opacity:0}
+.faq summary::after{transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.files li{transition:background-color .3s ease}
+.files li>div{transition:transform .3s var(--ease)}
+.files li:hover>div{transform:translateX(10px)}
+.files li:hover .files-n{color:var(--ink)}
+.files-n{transition:color .3s ease}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+  @keyframes drift{0%,100%{translate:0 0;scale:1}50%{translate:2rem 1.4rem;scale:1.12}}
+  @keyframes glow{0%,100%{opacity:.35}50%{opacity:.8}}
+  @keyframes rise-dot{0%{opacity:0;translate:0 0}15%{opacity:.8}100%{opacity:0;translate:var(--dx,0) -30rem}}
+  @keyframes fly-in{from{opacity:0;translate:6rem 2rem}to{opacity:1;translate:0 0}}
+  @keyframes pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+  @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes reveal{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* hero entrance, staggered */
+  .hero .display{animation:rise .9s var(--ease) both}
+  .hero .lede{animation:rise .9s var(--ease) .15s both}
+  .hero .actions{animation:rise .9s var(--ease) .3s both}
+  .phead .h1,.phead .lede{animation:rise .8s var(--ease) both}
+  .phead .lede{animation-delay:.12s}
+  .book-grid>div:last-child{animation:rise .8s var(--ease) .1s both}
+  .book-cover .cover{animation:pop .8s var(--ease) both,float 7s ease-in-out 1s infinite}
+
+  /* ambient particles */
+  .particles span{animation:rise-dot 10s linear infinite}
+
+  /* per-site hero atmosphere */
+  [data-site="website1"] .stack-1{animation:fly-in .9s var(--ease) .2s both,float 7s ease-in-out 1.2s infinite}
+  [data-site="website1"] .stack-2{animation:fly-in .9s var(--ease) .4s both,float 8s ease-in-out 1.4s infinite}
+  [data-site="website1"] .stack-3{animation:fly-in .9s var(--ease) .6s both,float 9s ease-in-out 1.6s infinite}
+  [data-site="website1"] .stack:hover .stack-2{translate:2.2rem -.5rem}
+  [data-site="website1"] .stack:hover .stack-3{translate:4.4rem -1rem}
+  [data-site="website1"] .stack .cover{transition:translate .5s var(--ease)}
+  [data-site="website1"] .stack::before{content:"";position:absolute;inset:-6rem -4rem;background:radial-gradient(closest-side,var(--accent),transparent);opacity:.35;filter:blur(30px);animation:glow 6s ease-in-out infinite}
+  [data-site="website1"] .particles span{background:var(--accent-text)}
+
+  [data-site="website2"] .hero-cover .cover{animation:pop .9s var(--ease) .2s both,float 8s ease-in-out 1.2s infinite}
+  [data-site="website2"] .h2-hero::before,[data-site="website2"] .h2-hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  [data-site="website2"] .h2-hero::before{width:30rem;height:30rem;right:-8rem;top:-10rem;background:var(--accent);opacity:.16;animation:drift 14s ease-in-out infinite}
+  [data-site="website2"] .h2-hero::after{width:22rem;height:22rem;left:-8rem;bottom:-12rem;background:var(--accent-text);opacity:.1;animation:drift 18s ease-in-out infinite reverse}
+  [data-site="website2"] .pillar:hover{transform:translateY(-4px)}
+
+  [data-site="website3"] .particles span{background:var(--accent);opacity:0}
+  [data-site="website3"] .particles span:nth-child(3n){background:var(--cover-1-bg)}
+  [data-site="website3"] .particles span:nth-child(3n+1){background:var(--cover-2-bg)}
+  [data-site="website3"] .shelf-item{animation:pop .7s var(--ease) both}
+  [data-site="website3"] .shelf-item:nth-child(2){animation-delay:.15s}
+  [data-site="website3"] .shelf-item:nth-child(3){animation-delay:.3s}
+  [data-site="website3"] .shelf-item:hover{animation:none}
+  [data-site="website3"] .btn-primary:hover{animation:wiggle .5s ease}
+  @keyframes wiggle{25%{translate:-2px 0;rotate:-1deg}75%{translate:2px 0;rotate:1deg}}
+
+  [data-site="website4"] .h4-hero::before{content:"";position:absolute;width:44rem;height:44rem;right:-12rem;top:-16rem;border-radius:50%;background:radial-gradient(closest-side,var(--accent),transparent);opacity:.22;filter:blur(40px);animation:drift 16s ease-in-out infinite;pointer-events:none}
+  [data-site="website4"] .particles span{box-shadow:0 0 12px var(--accent);animation-duration:14s}
+  [data-site="website4"] .tri-item:hover .cover{box-shadow:0 0 36px var(--accent)}
+
+  /* scroll-driven enhancements: content stays visible where unsupported */
+  @supports (animation-timeline:view()){
+    .bcard,.svc,.pillar,.tri-item,.files li,.post,.facts,.faq details,.new-grid>*,.news-in>*,.quote-sec .wrap>*,.prose>p{animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .sec .h2::after{animation:bar linear backwards;animation-timeline:view();animation-range:entry 10% entry 60%}
+    .bcard:nth-child(2),.svc:nth-child(2),.tri-item:nth-child(2){animation-range:entry 8% entry 55%}
+    .bcard:nth-child(3),.svc:nth-child(3),.tri-item:nth-child(3){animation-range:entry 16% entry 65%}
+  }
+  @supports (animation-timeline:scroll()){
+    .site::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;z-index:30;animation:progress linear both;animation-timeline:scroll(root)}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .btn-primary::after,.nav a::after{transition:none}
+  .particles{display:none}
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SiteConfig } from "@/content/types";
 import { Cover } from "../Cover";
+import { Particles } from "../Particles";
 import { LatestPosts } from "./shared";
 
 export function Home1({ site }: { site: SiteConfig }) {
@@ -8,6 +9,7 @@ export function Home1({ site }: { site: SiteConfig }) {
   return (
     <>
       <section className="hero h1-hero">
+        <Particles count={10} />
         <div className="wrap hero-in">
           <div className="hero-copy">
             <h1 className="display">{site.heroTitle}</h1>

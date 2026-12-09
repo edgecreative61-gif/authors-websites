@@ -5,6 +5,7 @@ import "@/styles/website1.css";
 import "@/styles/website2.css";
 import "@/styles/website3.css";
 import "@/styles/website4.css";
+import "@/styles/motion.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
