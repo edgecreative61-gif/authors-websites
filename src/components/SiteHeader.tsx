@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SiteConfig } from "@/content/types";
+import { Cover } from "./Cover";
 
 export function SiteHeader({ site }: { site: SiteConfig }) {
   const base = `/${site.id}`;
@@ -11,11 +12,26 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
           {site.brand}
         </Link>
         <nav className="nav" aria-label="Primary">
-          {site.nav.map((n) => (
-            <Link key={n.href} href={base + n.href}>
-              {n.label}
-            </Link>
-          ))}
+          {site.nav.map((n) =>
+            n.href === "/books" ? (
+              <div className="nav-item" key={n.href}>
+                <Link href={base + n.href}>{n.label}</Link>
+                <div className="mega">
+                  {site.books.map((b) => (
+                    <Link key={b.slug} href={`${base}/books/${b.slug}`} className="mega-item">
+                      <Cover book={b} site={site} size="sm" />
+                      <span className="mega-title">{b.title}</span>
+                      <span className="small muted">{b.status === "upcoming" ? "Coming soon" : b.year}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <Link key={n.href} href={base + n.href}>
+                {n.label}
+              </Link>
+            ),
+          )}
         </nav>
         <Link className="btn btn-primary hdr-cta" href={`${base}/books`}>
           Read the books

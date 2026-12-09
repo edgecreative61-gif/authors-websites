@@ -41,7 +41,7 @@ export default async function BookPage({ params }: P) {
             <p className="lede">{book.blurb}</p>
             <div className="actions">
               {book.status === "available" ? (
-                <a className="btn btn-primary" href={buyUrl(site, book.title)} rel="noopener noreferrer" target="_blank">Buy this book</a>
+                <a className="btn btn-primary" href={buyUrl(site, book.title)} rel="sponsored nofollow noopener noreferrer" target="_blank">Buy this book</a>
               ) : (
                 <Link className="btn btn-primary" href={`/${site.id}#join`}>Tell me when it is out</Link>
               )}

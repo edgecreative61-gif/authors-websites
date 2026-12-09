@@ -10,7 +10,7 @@ export function Home4({ site }: { site: SiteConfig }) {
   return (
     <>
       <section className="hero h4-hero">
-        <Particles count={22} />
+        <Particles count={14} />
         <div className="wrap hero-in">
           <h1 className="display">{site.heroTitle}</h1>
           <p className="lede">{site.heroLine}</p>
