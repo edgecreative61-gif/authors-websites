@@ -18,5 +18,5 @@ export default function Pic({ src, alt, className = "", fallback }: { src: strin
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img ref={ref} src={src} alt={alt} loading="lazy" decoding="async" onError={() => setBad(true)} className={className} />;
+  return <img ref={ref} src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}`} alt={alt} loading="lazy" decoding="async" onError={() => setBad(true)} className={className} />;
 }

@@ -12,7 +12,7 @@ function useTex(url: string) {
     let dead = false;
     let t: THREE.Texture | null = null;
     new THREE.TextureLoader().load(
-      url,
+      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${url}`,
       (x) => {
         if (dead) return x.dispose();
         x.colorSpace = THREE.SRGBColorSpace;
