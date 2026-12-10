@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-linen: #f7f3eb;
+  --color-slate: #1d2e28;
+  --color-terra: #c86d51;
+  --color-oak: #a97a4c;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+body { background: var(--color-linen); color: var(--color-slate); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.02; letter-spacing: -0.01em; }
+:focus-visible { outline: 3px solid var(--color-terra); outline-offset: 3px; }
+
+.skip-link { position: fixed; left: -999px; top: 0; z-index: 100; background: var(--color-terra); color: #fff; padding: .6rem 1rem; }
+.skip-link:focus { left: 0; }
+
+.nav-glass { background: rgb(247 243 235 / .72); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgb(29 46 40 / .1); box-shadow: 0 8px 30px -12px rgb(29 46 40 / .25); }
+.nav-link { position: relative; opacity: .85; }
+.nav-link:hover, .nav-link[aria-current="page"] { opacity: 1; }
+.nav-link[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--color-terra); }
+.menu-sheet { background: var(--color-slate); color: var(--color-linen); font-family: var(--font-display); }
+
+.btn-main { display: inline-flex; align-items: center; justify-content: center; padding: .9rem 1.6rem; border-radius: 999px; background: var(--color-terra); color: #fff; font-weight: 600; transition: background-color .2s ease; }
+.btn-main:hover { background: #b45c41; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: .9rem 1.6rem; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 600; transition: background-color .2s ease, color .2s ease; }
+.btn-ghost:hover { background: var(--color-slate); color: var(--color-linen); }
+
+.cursor-ring { position: fixed; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--color-terra); pointer-events: none; z-index: 120; opacity: 0; mix-blend-mode: multiply; }
+.pic-fallback { display: grid; place-items: center; text-align: center; padding: 1rem; background: linear-gradient(160deg, #e6d6b2, #c98a4b); color: var(--color-slate); font-family: var(--font-display); font-size: 1.4rem; aspect-ratio: 2 / 3; }
+.drawer-panel { background: var(--color-linen); color: var(--color-slate); }
+.drawer-close { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.book-cover { box-shadow: 0 24px 40px -20px rgb(29 46 40 / .55); border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

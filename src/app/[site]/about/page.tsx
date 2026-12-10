@@ -5,6 +5,7 @@ import { PageHead } from "@/components/PageHead";
 import { Crumbs } from "@/components/Crumbs";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
+import Image from "next/image";
 
 type P = { params: Promise<{ site: string }> };
 
@@ -27,7 +28,9 @@ export default async function About({ params }: P) {
             ))}
             <p><Link className="btn btn-primary" href={`/${site.id}/books`}>Explore the books</Link></p>
           </div>
-          <aside className="facts" aria-label="At a glance">
+          <aside className="side">
+            {site.portrait && <figure className="portrait"><Image src={site.portrait} alt={`Portrait of ${site.author}`} width={524} height={632} sizes="(max-width:860px) 80vw, 24rem" /></figure>}
+          <div className="facts" aria-label="At a glance">
             <h2 className="h3">At a glance</h2>
             <dl>
               {site.about.facts.map((f) => (
@@ -37,6 +40,7 @@ export default async function About({ params }: P) {
                 </div>
               ))}
             </dl>
+          </div>
           </aside>
         </div>
       </section>

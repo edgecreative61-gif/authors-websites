@@ -8,13 +8,13 @@ import { abs } from "@/lib/seo";
 import { Motion } from "@/components/Motion";
 import { Loader } from "@/components/Loader";
 
-const palette: Record<string, [string, string]> = { website1: ["#14100d", "#d2412f"], website2: ["#0f2a43", "#f0a93b"], website3: ["#2f6b4f", "#ffd45e"], website4: ["#0a1413", "#c9a45c"] };
+const palette: Record<string, [string, string]> = { website1: ["#1d2b2c", "#d9915a"], website2: ["#0c0e11", "#e0702b"], website3: ["#0b3a2b", "#c49a3c"], website4: ["#e2642a", "#fff7e6"] };
 const favicon = (id: string, name: string) => {
   const [bg, fg] = palette[id];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${bg}"/><text x="32" y="45" font-size="38" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="${fg}">${name.replace(/^Dr\. /, "")[0]}</text></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };
-const themeColor: Record<string, string> = { website1: "#14100d", website2: "#f5f7fa", website3: "#fff6e4", website4: "#0a1413" };
+const themeColor: Record<string, string> = { website1: "#f6efe3", website2: "#0c0e11", website3: "#f4ecd8", website4: "#fff7e6" };
 export async function generateViewport({ params }: { params: Promise<{ site: string }> }): Promise<Viewport> {
   return { themeColor: themeColor[(await params).site] };
 }

@@ -1,33 +1,44 @@
-/* Poppy Wren: warm storybook. cream paper, leaf green, tomato; Fredoka + Nunito; big round shapes */
+/* Dr. Javed Iqbal: poetry and philosophy. parchment, deep green, burnished gold; Amiri + Spectral; quiet and bookish */
 [data-site="website3"]{
-  --bg:#fff6e4;--surface:#ffe9bf;--ink:#2b3a2d;--ink-soft:#3e5040;--muted:#5d6e5f;--line:#e8d3a2;--shadow:rgb(90 60 10 / .22);
-  --accent:#e4572e;--accent-hover:#cf4a22;--accent-ink:#fffaf0;--accent-text:#b83d17;
-  --radius:999px;--radius-lg:28px;--head-weight:600;--maxw:70rem;--field:#fffdf6;
-  --cover-1-bg:#2f6b4f;--cover-1-fg:#fff6e4;--cover-1-ac:#ffd45e;
-  --cover-2-bg:#f2a93b;--cover-2-fg:#2b3a2d;--cover-2-ac:#e4572e;
-  --cover-3-bg:#9fd3c7;--cover-3-fg:#1f3a33;--cover-3-ac:#e4572e;
-  --news-bg:#2f6b4f;
+  --bg:#f4ecd8;--surface:#eadfc2;--ink:#13271e;--ink-soft:#364a3f;--muted:#68695a;--line:#d6c6a0;--shadow:rgb(20 30 20 / .25);
+  --accent:#0f4a36;--accent-hover:#16634a;--accent-ink:#f6e8bd;--accent-text:#0f4a36;
+  --radius:2px;--radius-lg:4px;--head-weight:700;--maxw:72rem;--gold:#c49a3c;--deep:#0b3a2b;
+  --cover-1-bg:#0f4a36;--cover-1-fg:#f6e8bd;--cover-1-ac:#c49a3c;
+  --cover-2-bg:#0f4a36;--cover-2-fg:#f6e8bd;--cover-2-ac:#c49a3c;
+  --cover-3-bg:#0f4a36;--cover-3-fg:#f6e8bd;--cover-3-ac:#c49a3c;
+  --news-bg:#0b3a2b;--ann-bg:#0b3a2b;--ann-fg:#f6e8bd;
 }
-[data-site="website3"]{font-size:1.125rem}
-[data-site="website3"] .display{letter-spacing:-.01em}
-[data-site="website3"] .cover{border-radius:18px 18px 18px 18px}
-[data-site="website3"] .cover::before{display:none}
-[data-site="website3"] .cover-title{padding-left:0;font-size:1.55rem}
-[data-site="website3"] .cover-series,[data-site="website3"] .cover-author{padding-left:0}
-[data-site="website3"] .band{background:var(--surface);border-radius:3rem}
-[data-site="website3"] .svc{border:3px dashed var(--accent);border-radius:var(--radius-lg);padding:1.4rem;background:var(--bg)}
-[data-site="website3"] .tags li,[data-site="website3"] .faq details{border-radius:var(--radius-lg)}
-[data-site="website3"] .facts{border-radius:var(--radius-lg)}
-[data-site="website3"] .input{border-radius:18px}
-[data-site="website3"] .btn{padding-inline:1.7rem}
-[data-site="website3"] .news{color:var(--bg);border-radius:3rem 3rem 0 0}
-[data-site="website3"] .news .h2,[data-site="website3"] .news .lede,[data-site="website3"] .news .muted,[data-site="website3"] .news .label{color:var(--bg)}
-[data-site="website3"] .news .btn-primary{background:#ffd45e;color:var(--ink)}
-[data-site="website3"] .hdr{border-bottom:3px solid var(--surface)}
+[data-site="website3"] .display{font-weight:700;letter-spacing:-.01em;line-height:1.05;font-size:clamp(2.6rem,6vw,5rem)}
+[data-site="website3"] .h2{font-weight:700}
+[data-site="website3"] .band{background:var(--surface);border-block:1px solid var(--line)}
+[data-site="website3"] .svc{border-top:1px solid var(--gold)}
+[data-site="website3"] .svc .h3{color:var(--accent-text)}
+[data-site="website3"] .news{color:var(--accent-ink)}
+[data-site="website3"] .news .h2{color:var(--gold)}
+[data-site="website3"] .news .lede,[data-site="website3"] .news .muted,[data-site="website3"] .news .label{color:var(--accent-ink)}
+[data-site="website3"] .news .input{background:var(--bg)}
+[data-site="website3"] .cover-img{aspect-ratio:3/4}
 
-[data-site="website3"] .h3-hero{background:var(--surface)}
-[data-site="website3"] .arch-wrap{position:relative;justify-self:center;width:min(100%,24rem)}
-[data-site="website3"] .arch{display:grid;place-items:center;aspect-ratio:3/4;border-radius:999px 999px var(--radius-lg) var(--radius-lg);background:var(--cover-2-bg);border:6px solid var(--bg);padding:2.5rem 2rem;text-decoration:none}
-[data-site="website3"] .arch .cover{--cw:11.5rem}
-[data-site="website3"] .arch-tag{position:absolute;right:-.8rem;bottom:2rem;background:var(--accent);color:var(--accent-ink);font:600 1rem var(--f-head),sans-serif;padding:.6rem 1.1rem;border-radius:.7rem;transform:rotate(-3deg)}
-[data-site="website3"]{--ann-bg:var(--cover-1-bg);--ann-fg:var(--bg)}
+/* hero: deep green panel, gold type, portrait in a gilt frame */
+[data-site="website3"] .h3-hero{background:var(--deep);padding-block:clamp(3rem,8vw,6rem);--ink:#f6e8bd;--ink-soft:#e2d4a8;--accent:#c49a3c;--accent-hover:#d8ae52;--accent-ink:#0b2a1f;--head-ink:#e9c870}
+[data-site="website3"] .h3-hero .btn-quiet{border-color:#e2d4a8}
+[data-site="website3"] .h3-hero .btn-quiet:hover{background:#f6e8bd;color:#0b3a2b}
+[data-site="website3"] .frame{justify-self:center;width:min(100%,22rem);margin:0;padding:.7rem;border:1px solid var(--gold);background:#0b2a1f}
+[data-site="website3"] .frame img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+[data-site="website3"] .frame figcaption{display:grid;text-align:center;padding:.9rem .5rem .4rem;font:700 1.25rem var(--f-head),serif;color:#e9c870}
+[data-site="website3"] .frame span{font:400 .95rem var(--f-body),serif;color:#e2d4a8}
+
+/* shelf */
+[data-site="website3"] .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem);margin-top:2rem}
+[data-site="website3"] .shelf-item{display:grid;gap:.8rem;align-content:start;text-decoration:none}
+[data-site="website3"] .shelf-item .cover{--cw:100%;max-width:none;border-radius:2px;border:1px solid var(--gold);transition:transform .2s ease}
+[data-site="website3"] .shelf-item:hover .cover{transform:translateY(-6px)}
+[data-site="website3"] .shelf-meta{font:700 1.05rem var(--f-head),serif;color:var(--ink)}
+@media (max-width:860px){[data-site="website3"] .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+[data-site="website3"] .pull{border-left:2px solid var(--gold);padding:.4rem 0 .4rem 1.5rem;font:italic 400 clamp(1.5rem,2.8vw,2.1rem)/1.3 var(--f-head),serif}
+[data-site="website3"] .pull footer{margin-top:1rem;font:500 .95rem var(--f-body),serif;font-style:normal;color:var(--muted)}
+
+[data-site="website3"] .club{display:grid;gap:2rem}
+[data-site="website3"] .club img{width:100%;height:auto;border:1px solid var(--line)}
+[data-site="website3"] .portrait img{border:1px solid var(--gold)}

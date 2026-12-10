@@ -14,6 +14,8 @@ export type Book = {
   /** index into the site's --cover-N token set (1..3) */
   cover: 1 | 2 | 3;
   excerpt?: string;
+  /** optional real cover artwork (path under /public) */
+  image?: string;
 };
 
 export type Post = {
@@ -35,6 +37,8 @@ export type SiteConfig = {
   description: string;
   keywords: string[];
   email: string;
+  /** optional author portrait (path under /public) */
+  portrait?: string;
   heroTitle: string;
   heroLine: string;
   newsletter: { title: string; text: string; button: string; perk: string };

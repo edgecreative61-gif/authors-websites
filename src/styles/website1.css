@@ -1,39 +1,46 @@
-/* Elias Crane: dark courtroom noir. ink black, paper cream, one crimson signal; Newsreader + Archivo; square edges */
+/* Evelyn Vance: warm contemporary fiction. paper cream, lake teal, river copper, oak; Fraunces + Lora; soft, bookish, flat */
 [data-site="website1"]{
-  --bg:#14100d;--surface:#1d1814;--ink:#f1e9dc;--ink-soft:#d8cdbb;--muted:#a79a86;--line:#3a322a;--shadow:rgb(0 0 0 / .55);
-  --accent:#d2412f;--accent-hover:#e0533f;--accent-ink:#fff7f0;--accent-text:#ff8a73;
-  --radius:2px;--radius-lg:4px;--head-weight:600;--maxw:72rem;
-  --cover-1-bg:#8f1f17;--cover-1-fg:#fbeee2;--cover-1-ac:#f1b9a4;
-  --cover-2-bg:#1f3a4a;--cover-2-fg:#eaf2f4;--cover-2-ac:#e8c27a;
-  --cover-3-bg:#2a2622;--cover-3-fg:#f1e9dc;--cover-3-ac:#d2412f;
-  --news-bg:#8f1f17;
+  --bg:#f6efe3;--surface:#ece1cd;--ink:#1d2b2c;--ink-soft:#3b4a49;--muted:#6a6b60;--line:#d8c9ad;--shadow:rgb(60 40 20 / .22);
+  --accent:#b5651d;--accent-hover:#c9742a;--accent-ink:#fffaf0;--accent-text:#9a4f12;
+  --radius:6px;--radius-lg:10px;--head-weight:600;--maxw:72rem;--oak:#a97a4c;
+  --cover-1-bg:#2f5d5c;--cover-1-fg:#f6efe3;--cover-1-ac:#d9915a;
+  --cover-2-bg:#c98a4b;--cover-2-fg:#2a1a0c;--cover-2-ac:#f6efe3;
+  --cover-3-bg:#e6d6b2;--cover-3-fg:#2a1a0c;--cover-3-ac:#8a5a2b;
+  --news-bg:#1d2b2c;--ann-bg:#1d2b2c;--ann-fg:#f6efe3;
 }
-[data-site="website1"] .display{font-style:normal;font-weight:700}
-[data-site="website1"] .brand{font-style:italic;font-weight:600}
-/* book 1 leads in the centre, 2 and 3 fan out behind so every title stays readable */
-[data-site="website1"] .files{margin-top:2rem;border-top:1px solid var(--line)}
-[data-site="website1"] .files li{display:grid;grid-template-columns:5rem minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding-block:1.8rem;border-bottom:1px solid var(--line)}
-[data-site="website1"] .files-n{font-family:var(--f-head),serif;font-size:3.4rem;line-height:1;color:var(--accent-text)}
-[data-site="website1"] .files .h3 a{text-decoration:none}
-[data-site="website1"] .files .h3 a:hover{text-decoration:underline}
-@media (max-width:700px){[data-site="website1"] .files li{grid-template-columns:3.5rem minmax(0,1fr)}[data-site="website1"] .files li>.link{grid-column:2}}
-[data-site="website1"] .quote-sec{background:var(--surface);border-block:1px solid var(--line)}
-[data-site="website1"] .quote{font-family:var(--f-head),serif;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;font-weight:500;font-style:italic;margin-bottom:1.2rem}
-[data-site="website1"] .news .btn-primary{background:var(--ink);color:var(--bg)}
-[data-site="website1"] .news .lede,[data-site="website1"] .news .muted{color:var(--ink)}
+[data-site="website1"] .display{font-weight:500;letter-spacing:-.02em;line-height:1.02;font-size:clamp(2.5rem,6vw,4.8rem)}
+[data-site="website1"] .h2{font-weight:500}
+[data-site="website1"] .btn-primary{color:var(--accent-ink)}
+[data-site="website1"] .news{color:var(--bg)}
+[data-site="website1"] .news .h2,[data-site="website1"] .news .lede,[data-site="website1"] .news .muted,[data-site="website1"] .news .label{color:var(--bg)}
 [data-site="website1"] .news .input{background:var(--bg)}
+[data-site="website1"] .band{border-block:1px solid var(--line)}
+[data-site="website1"] .svc{border-top-color:var(--accent)}
 
-[data-site="website1"] .h1-hero{background-color:var(--surface);background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:5rem 100%;padding-bottom:0}
-[data-site="website1"] .hero-center{display:grid;justify-items:center;text-align:center}
-[data-site="website1"] .hero-center .display{max-width:14ch}
-[data-site="website1"] .hero-center .lede{margin-inline:auto}
-[data-site="website1"] .hero-center .actions{justify-content:center}
-[data-site="website1"] .covers-row{display:flex;justify-content:center;gap:clamp(.8rem,3vw,2.5rem);margin-top:3.5rem;margin-bottom:-7rem;position:relative;z-index:2}
-[data-site="website1"] .covers-row>a{flex:0 1 15rem;min-width:0;text-decoration:none}
-[data-site="website1"] .covers-row .cover{--cw:100%;max-width:none}
-[data-site="website1"] .after-covers{padding-top:clamp(9.5rem,15vw,12.5rem)}
+/* hero: the author, framed like a print on the shelf */
+[data-site="website1"] .h1-hero{padding-block:clamp(3rem,8vw,6rem)}
+[data-site="website1"] .polaroid{justify-self:center;background:#fffaf0;padding:.9rem .9rem 0;width:min(100%,21rem);rotate:2deg;border:1px solid var(--line)}
+[data-site="website1"] .polaroid img{width:100%;height:auto;aspect-ratio:524/632;object-fit:cover}
+[data-site="website1"] .polaroid figcaption{display:grid;gap:.1rem;text-align:center;padding:1rem .5rem 1.2rem;font-family:var(--f-head),serif}
+[data-site="website1"] .polaroid strong{font-size:1.5rem;font-weight:600;color:var(--accent-text)}
+[data-site="website1"] .polaroid span{font-size:.95rem;color:var(--muted);font-family:var(--f-body),serif}
 
-@media (max-width:640px){
-  [data-site="website1"] .covers-row .cover-title{font-size:clamp(.85rem,4.2vw,1.05rem);overflow-wrap:normal;hyphens:auto}
-  [data-site="website1"] .covers-row .cover-series{font-size:.6rem}
-}
+/* the oak shelf */
+[data-site="website1"] .oak{background:var(--oak);padding-block:clamp(3rem,7vw,5rem)}
+[data-site="website1"] .oak .h2{color:#fffaf0}
+[data-site="website1"] .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,3vw,2.5rem);margin-top:2rem}
+[data-site="website1"] .shelf-item{display:grid;gap:.7rem;justify-items:center;text-decoration:none}
+[data-site="website1"] .shelf-item .cover{--cw:100%;max-width:15rem;border-radius:3px;box-shadow:0 .6rem 1rem -.5rem rgb(40 20 5 / .55);transition:transform .2s ease}
+[data-site="website1"] .shelf-item:hover .cover{transform:translateY(-6px)}
+[data-site="website1"] .shelf-meta{color:#fffaf0;font:500 .95rem var(--f-head),serif}
+@media (max-width:860px){[data-site="website1"] .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+[data-site="website1"] .pull{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1.5rem;font:italic 500 clamp(1.4rem,2.6vw,1.9rem)/1.3 var(--f-head),serif;color:var(--ink)}
+[data-site="website1"] .pull footer{margin-top:1rem;font:600 .95rem var(--f-body),serif;font-style:normal;color:var(--muted)}
+
+[data-site="website1"] .club{display:grid;gap:2rem}
+[data-site="website1"] .club img{width:100%;height:auto;border-radius:var(--radius-lg)}
+
+/* about page portrait */
+[data-site="website1"] .side{display:grid;gap:1.5rem}
+[data-site="website1"] .portrait img{width:100%;height:auto;border-radius:var(--radius-lg)}

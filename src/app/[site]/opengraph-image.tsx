@@ -8,10 +8,10 @@ export const dynamicParams = false;
 export const generateStaticParams = () => siteIds.map((site) => ({ site }));
 
 const palette: Record<string, { bg: string; fg: string; accent: string }> = {
-  website1: { bg: "#17120f", fg: "#f3ece1", accent: "#d2412f" },
-  website2: { bg: "#0f2a43", fg: "#f5f7fa", accent: "#f0a93b" },
-  website3: { bg: "#fff3da", fg: "#2c3b2f", accent: "#e4572e" },
-  website4: { bg: "#0b1514", fg: "#ece4d0", accent: "#c9a45c" },
+  website1: { bg: "#1d2b2c", fg: "#f6efe3", accent: "#d9915a" },
+  website2: { bg: "#0c0e11", fg: "#e8e6e1", accent: "#e0702b" },
+  website3: { bg: "#0b3a2b", fg: "#f6e8bd", accent: "#c49a3c" },
+  website4: { bg: "#fff3da", fg: "#2a3a30", accent: "#e2642a" },
 };
 
 export default async function Image({ params }: { params: Promise<{ site: string }> }) {

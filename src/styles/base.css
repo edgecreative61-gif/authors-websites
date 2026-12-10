@@ -80,6 +80,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .cover-series{font:600 .78rem var(--f-body),sans-serif;color:var(--cover-fg);padding-left:.4rem}
 .cover-title{font-family:var(--f-head),serif;font-weight:var(--head-weight,700);font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.05;padding-left:.4rem;overflow-wrap:break-word;min-width:0}
 .cover-author{font:600 .85rem var(--f-body),sans-serif;padding-left:.4rem}
+.cover-img{padding:0;border:0;display:block}
+.cover-img::before{display:none}
+.cover-img img{width:100%;height:100%;object-fit:cover}
 .cover-sm{--cw:7.5rem;padding:.6rem}
 .cover-sm .cover-title{font-size:.95rem}
 .cover-sm .cover-series,.cover-sm .cover-author{font-size:.62rem}
@@ -160,3 +163,6 @@ textarea.input{resize:vertical}
 
 .announce{display:block;background:var(--ann-bg,var(--accent));color:var(--ann-fg,var(--accent-ink));text-align:center;padding:.65rem 1rem;font:600 .95rem/1.35 var(--f-head),sans-serif;text-decoration:none}
 .announce:hover{text-decoration:underline}
+.side{display:grid;gap:1.5rem}
+.portrait{margin:0}
+.portrait img{width:100%;max-width:24rem;height:auto}

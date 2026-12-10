@@ -7,7 +7,7 @@ import { PostList } from "@/components/PostList";
 
 type P = { params: Promise<{ site: string }> };
 
-const titles: Record<string, string> = { website1: "The Case Notes", website2: "Insights", website3: "For Grown-Ups", website4: "The Chronicle" };
+const titles: Record<string, string> = { website1: "From the Writing Desk", website2: "The Dossier", website3: "From the Study", website4: "For Grown-Ups" };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const site = await loadSite(params);
