@@ -115,6 +115,7 @@ export const website1: SiteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   extras: {
+    announce: "Book 3, Motion to Vanish, is coming soon. Join the list for chapter one.",
     seriesName: "The Verdict Line",
     seriesLine: "Three cases. One lawyer. Read them in order or jump in anywhere.",
   },

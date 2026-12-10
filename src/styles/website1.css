@@ -10,14 +10,7 @@
 }
 [data-site="website1"] .display{font-style:normal;font-weight:700}
 [data-site="website1"] .brand{font-style:italic;font-weight:600}
-[data-site="website1"] .h1-hero{background:linear-gradient(180deg,var(--surface),var(--bg));border-bottom:1px solid var(--line)}
-[data-site="website1"] .stack{position:relative;min-height:30rem}
-[data-site="website1"] .stack .cover{--cw:15rem;position:absolute}
-[data-site="website1"] .stack-1{left:0;top:4rem;z-index:3;transform:rotate(-4deg)}
-[data-site="website1"] .stack-2{left:5.5rem;top:2rem;z-index:2;transform:rotate(3deg)}
-[data-site="website1"] .stack-3{left:11rem;top:0;z-index:1;transform:rotate(8deg)}
-@media (max-width:1000px){[data-site="website1"] .stack .cover{--cw:11rem}[data-site="website1"] .stack{min-height:22rem}}
-@media (max-width:860px){[data-site="website1"] .stack{display:none}}
+/* book 1 leads in the centre, 2 and 3 fan out behind so every title stays readable */
 [data-site="website1"] .files{margin-top:2rem;border-top:1px solid var(--line)}
 [data-site="website1"] .files li{display:grid;grid-template-columns:5rem minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding-block:1.8rem;border-bottom:1px solid var(--line)}
 [data-site="website1"] .files-n{font-family:var(--f-head),serif;font-size:3.4rem;line-height:1;color:var(--accent-text)}
@@ -29,3 +22,13 @@
 [data-site="website1"] .news .btn-primary{background:var(--ink);color:var(--bg)}
 [data-site="website1"] .news .lede,[data-site="website1"] .news .muted{color:var(--ink)}
 [data-site="website1"] .news .input{background:var(--bg)}
+
+[data-site="website1"] .h1-hero{background-color:var(--surface);background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:5rem 100%;padding-bottom:0}
+[data-site="website1"] .hero-center{display:grid;justify-items:center;text-align:center}
+[data-site="website1"] .hero-center .display{max-width:14ch}
+[data-site="website1"] .hero-center .lede{margin-inline:auto}
+[data-site="website1"] .hero-center .actions{justify-content:center}
+[data-site="website1"] .covers-row{display:flex;justify-content:center;gap:clamp(.8rem,3vw,2.5rem);margin-top:3.5rem;margin-bottom:-7rem;position:relative;z-index:2}
+[data-site="website1"] .covers-row>a{flex:0 1 15rem;min-width:0;text-decoration:none}
+[data-site="website1"] .covers-row .cover{--cw:100%;max-width:none}
+[data-site="website1"] .after-covers{padding-top:clamp(9.5rem,15vw,12.5rem)}

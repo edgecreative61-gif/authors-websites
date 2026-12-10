@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { SiteConfig } from "@/content/types";
 import { Cover } from "../Cover";
-import { Particles } from "../Particles";
 import { LatestPosts, pair } from "./shared";
 
 export function Home4({ site }: { site: SiteConfig }) {
@@ -10,14 +9,18 @@ export function Home4({ site }: { site: SiteConfig }) {
   return (
     <>
       <section className="hero h4-hero">
-        <Particles count={14} />
         <div className="wrap hero-in">
-          <h1 className="display">{site.heroTitle}</h1>
-          <p className="lede">{site.heroLine}</p>
-          <div className="actions">
-            <Link className="btn btn-primary" href={`/${site.id}/books/${b[0].slug}`}>Read book one</Link>
-            <Link className="btn btn-quiet" href="#join">Get the map of Veyra</Link>
+          <div className="hero-copy">
+            <h1 className="display">{site.heroTitle}</h1>
+            <p className="lede">{site.heroLine}</p>
+            <div className="actions">
+              <Link className="btn btn-primary" href={`/${site.id}/books/${b[0].slug}`}>Read book one</Link>
+              <Link className="btn btn-quiet" href="#join">Get the map of Veyra</Link>
+            </div>
           </div>
+          <Link className="plate" href={`/${site.id}/books/${b[0].slug}`} aria-label={b[0].title}>
+            <Cover book={b[0]} site={site} size="lg" />
+          </Link>
         </div>
       </section>
 

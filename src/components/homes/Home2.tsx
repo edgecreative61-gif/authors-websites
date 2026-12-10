@@ -18,7 +18,9 @@ export function Home2({ site }: { site: SiteConfig }) {
               <Link className="btn btn-quiet" href={`/${site.id}/contact`}>Book a workshop</Link>
             </div>
           </div>
-          <div className="hero-cover"><Cover book={b[0]} site={site} size="lg" /></div>
+          <Link className="hero-cover" href={`/${site.id}/books/${b[0].slug}`} aria-label={b[0].title}>
+            <Cover book={b[0]} site={site} size="lg" />
+          </Link>
         </div>
       </section>
 

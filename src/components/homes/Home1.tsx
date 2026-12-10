@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { SiteConfig } from "@/content/types";
 import { Cover } from "../Cover";
-import { Particles } from "../Particles";
 import { LatestPosts } from "./shared";
 
 export function Home1({ site }: { site: SiteConfig }) {
@@ -9,25 +8,24 @@ export function Home1({ site }: { site: SiteConfig }) {
   return (
     <>
       <section className="hero h1-hero">
-        <Particles count={10} />
-        <div className="wrap hero-in">
-          <div className="hero-copy">
-            <h1 className="display">{site.heroTitle}</h1>
-            <p className="lede">{site.heroLine}</p>
-            <div className="actions">
-              <Link className="btn btn-primary" href={`/${site.id}/books/${b[0].slug}`}>Start with book one</Link>
-              <Link className="btn btn-quiet" href="#join">Get chapter one free</Link>
-            </div>
+        <div className="wrap hero-center">
+          <h1 className="display">{site.heroTitle}</h1>
+          <p className="lede">{site.heroLine}</p>
+          <div className="actions">
+            <Link className="btn btn-primary" href={`/${site.id}/books/${b[0].slug}`}>Start with book one</Link>
+            <Link className="btn btn-quiet" href="#join">Get chapter one free</Link>
           </div>
-          <div className="stack" aria-hidden="false">
-            <div className="stack-3"><Cover book={b[2]} site={site} size="lg" /></div>
-            <div className="stack-2"><Cover book={b[1]} site={site} size="lg" /></div>
-            <div className="stack-1"><Cover book={b[0]} site={site} size="lg" /></div>
-          </div>
+        </div>
+        <div className="wrap covers-row">
+          {b.map((book) => (
+            <Link key={book.slug} href={`/${site.id}/books/${book.slug}`} aria-label={book.title}>
+              <Cover book={book} site={site} size="lg" />
+            </Link>
+          ))}
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="files-h">
+      <section className="sec after-covers" aria-labelledby="files-h">
         <div className="wrap">
           <h2 id="files-h" className="h2">{site.extras.seriesName}</h2>
           <p className="lede">{site.extras.seriesLine}</p>

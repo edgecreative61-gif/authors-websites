@@ -119,6 +119,7 @@ export const website2: SiteConfig = {
     { label: "Insights", href: "/journal" },
   ],
   extras: {
+    announce: "Lead Through the Dip is in progress. Join the Monday Note to read early chapters.",
     services: ["Keynote talks|Thirty to sixty minutes on staying steady, deciding well and leading through change.", "Team workshops|Half-day and full-day sessions where managers practise the tools on real situations.", "Manager cohorts|A small group, six weekly sessions, one habit built at a time."],
   },
 };

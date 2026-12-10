@@ -116,6 +116,7 @@ export const website3: SiteConfig = {
     { label: "Say hello", href: "/contact" },
   ],
   extras: {
+    announce: "Mabel Mends the Morning is coming soon. Join the Hollow Oak Post to hear first.",
     teachers: ["Story-time guide|Questions and prompts to use before, during and after reading.", "Activity sheets|Printable colouring, matching and drawing pages for each book.", "School visits|In-person and virtual readings for classes and libraries."],
   },
 };

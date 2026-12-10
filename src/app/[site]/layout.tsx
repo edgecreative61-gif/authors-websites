@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { abs } from "@/lib/seo";
 import { Motion } from "@/components/Motion";
+import { Loader } from "@/components/Loader";
 
 const palette: Record<string, [string, string]> = { website1: ["#14100d", "#d2412f"], website2: ["#0f2a43", "#f0a93b"], website3: ["#2f6b4f", "#ffd45e"], website4: ["#0a1413", "#c9a45c"] };
 const favicon = (id: string, name: string) => {
@@ -39,7 +40,9 @@ export default async function SiteLayout({ children, params }: { children: React
   if (!site) notFound();
   return (
     <div className={`site ${fontClass[site.id]}`} data-site={site.id}>
-      <Motion siteId={site.id} brand={site.brand} />
+      <Loader brand={site.brand} tagline={site.tagline} />
+      <Motion siteId={site.id} />
+      <a className="announce" href="#join">{site.extras.announce}</a>
       <SiteHeader site={site} />
       <main id="main">{children}</main>
       <SiteFooter site={site} />

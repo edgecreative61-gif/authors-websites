@@ -1,136 +1,47 @@
-/* motion layer: every effect uses transform/opacity/translate only, and is gated behind no-preference reduced-motion.
-   Content is visible by default (no JS needed); scroll-reveal is a progressive enhancement. */
-.site{--shine:rgb(255 255 255 / .38);--ease:cubic-bezier(.22,.8,.24,1)}
+/* motion layer: flat and quiet. No 3D, no floating objects, no particles. Everything is transform/opacity only and gated for reduced-motion. */
+.site{--ease:cubic-bezier(.22,.8,.24,1)}
 
-/* ---------- always-on polish (cheap, transition-based) ---------- */
 .nav a{position:relative;border-bottom:0!important}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-.btn-primary{position:relative;overflow:hidden;isolation:isolate}
-.btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,var(--shine) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s var(--ease)}
-.btn-primary:hover::after{transform:translateX(130%)}
-.cover{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.bcard-cover:hover .cover,.pillar:hover .cover,.shelf-item:hover .cover{transform:translateY(-8px) rotate(-1.5deg) scale(1.03);box-shadow:0 28px 50px var(--shadow)}
-.bcard,.svc,.pillar,.post{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s ease}
-.bcard:hover,.svc:hover{transform:translateY(-4px)}
-.post:hover{transform:translateX(6px)}
+.bcard-cover .cover,.pillar .cover,.tri-item .cover,.mega-item .cover{transition:transform .3s var(--ease)}
+.bcard-cover:hover .cover,.pillar:hover .cover,.tri-item:hover .cover,.mega-item:hover .cover{transform:translateY(-5px)}
+.pillar,.post,.svc{transition:border-color .3s ease,background-color .3s ease}
 .sec .h2::after{content:"";display:block;width:3.5rem;height:4px;background:var(--accent);margin-top:.7rem;transform-origin:left}
-.news .h2::after,.h3-hero .h2::after{display:none}
-.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.hero{position:relative;overflow:clip}
-.hero-in{position:relative;z-index:1}
-.particles span{position:absolute;bottom:-1rem;width:var(--s,.5rem);height:var(--s,.5rem);border-radius:50%;background:var(--accent);opacity:0}
+.news .h2::after{display:none}
+.hero{position:relative}
 .faq summary::after{transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(180deg)}
-.files li{transition:background-color .3s ease}
 .files li>div{transition:transform .3s var(--ease)}
 .files li:hover>div{transform:translateX(10px)}
 .files li:hover .files-n{color:var(--ink)}
 .files-n{transition:color .3s ease}
 
 @media (prefers-reduced-motion:no-preference){
-  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
-  @keyframes drift{0%,100%{translate:0 0;scale:1}50%{translate:2rem 1.4rem;scale:1.12}}
-  @keyframes glow{0%,100%{opacity:.35}50%{opacity:.8}}
-  @keyframes rise-dot{0%{opacity:0;translate:0 0}15%{opacity:.8}100%{opacity:0;translate:var(--dx,0) -30rem}}
-  @keyframes fly-in{from{opacity:0;translate:6rem 2rem}to{opacity:1;translate:0 0}}
-  @keyframes pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes reveal{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
   @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  @keyframes reveal{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
   @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-  /* hero entrance, staggered */
-  .hero .display{animation:rise .9s var(--ease) both}
-  .hero .lede{animation:rise .9s var(--ease) .15s both}
-  .hero .actions{animation:rise .9s var(--ease) .3s both}
-  .phead .h1,.phead .lede{animation:rise .8s var(--ease) both}
-  .phead .lede{animation-delay:.12s}
-  .book-grid>div:last-child{animation:rise .8s var(--ease) .1s both}
-  .book-cover .cover{animation:pop .8s var(--ease) both,float 7s ease-in-out 1s infinite}
-
-  /* ambient particles */
-  .particles span{animation:rise-dot 10s linear infinite}
-
-  /* per-site hero atmosphere */
-  [data-site="website1"] .stack-1{animation:fly-in .9s var(--ease) .2s both,float 7s ease-in-out 1.2s infinite}
-  [data-site="website1"] .stack-2{animation:fly-in .9s var(--ease) .4s both,float 8s ease-in-out 1.4s infinite}
-  [data-site="website1"] .stack-3{animation:fly-in .9s var(--ease) .6s both,float 9s ease-in-out 1.6s infinite}
-  [data-site="website1"] .stack:hover .stack-2{translate:2.2rem -.5rem}
-  [data-site="website1"] .stack:hover .stack-3{translate:4.4rem -1rem}
-  [data-site="website1"] .stack .cover{transition:translate .5s var(--ease)}
-  [data-site="website1"] .stack::before{content:"";position:absolute;inset:-6rem -4rem;background:radial-gradient(closest-side,var(--accent),transparent);opacity:.35;animation:glow 6s ease-in-out infinite}
-  [data-site="website1"] .particles span{background:var(--accent-text)}
-
-  [data-site="website2"] .hero-cover .cover{animation:pop .9s var(--ease) .2s both,float 8s ease-in-out 1.2s infinite}
-  [data-site="website2"] .h2-hero::before,[data-site="website2"] .h2-hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-  [data-site="website2"] .h2-hero::before{width:30rem;height:30rem;right:-8rem;top:-10rem;background:var(--accent);opacity:.16;animation:drift 14s ease-in-out infinite}
-  [data-site="website2"] .h2-hero::after{width:22rem;height:22rem;left:-8rem;bottom:-12rem;background:var(--accent-text);opacity:.1;animation:drift 18s ease-in-out infinite reverse}
-  [data-site="website2"] .pillar:hover{transform:translateY(-4px)}
-
-  [data-site="website3"] .particles span{background:var(--accent);opacity:0}
-  [data-site="website3"] .particles span:nth-child(3n){background:var(--cover-1-bg)}
-  [data-site="website3"] .particles span:nth-child(3n+1){background:var(--cover-2-bg)}
-  [data-site="website3"] .shelf-item{animation:pop .7s var(--ease) both}
-  [data-site="website3"] .shelf-item:nth-child(2){animation-delay:.15s}
-  [data-site="website3"] .shelf-item:nth-child(3){animation-delay:.3s}
-  [data-site="website3"] .shelf-item:hover{animation:none}
-  [data-site="website3"] .btn-primary:hover{animation:wiggle .5s ease}
-  @keyframes wiggle{25%{translate:-2px 0;rotate:-1deg}75%{translate:2px 0;rotate:1deg}}
-
-  [data-site="website4"] .h4-hero::before{content:"";position:absolute;width:44rem;height:44rem;right:-12rem;top:-16rem;border-radius:50%;background:radial-gradient(closest-side,var(--accent),transparent);opacity:.22;animation:drift 16s ease-in-out infinite;pointer-events:none}
-  [data-site="website4"] .particles span{animation-duration:14s}
-  [data-site="website4"] .tri-item:hover .cover{box-shadow:0 0 36px var(--accent)}
-
-  /* scroll-driven enhancements: content stays visible where unsupported */
+  /* the one page-load moment: hero copy settles in */
+  .hero .display{animation:rise .8s var(--ease) both}
+  .hero .lede{animation:rise .8s var(--ease) .12s both}
+  .hero .actions{animation:rise .8s var(--ease) .24s both}
+  .phead .h1,.phead .lede{animation:rise .7s var(--ease) both}
+  .phead .lede{animation-delay:.1s}
   @supports (animation-timeline:view()){
     html:not(.js) :is(.bcard,.svc,.pillar,.tri-item,.files li,.post,.facts,.faq details,.new-grid>*,.news-in>*,.quote-sec .wrap>*,.prose>p){animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}
     .sec .h2::after{animation:bar linear backwards;animation-timeline:view();animation-range:entry 10% entry 60%}
-    html:not(.js) :is(.bcard,.svc,.tri-item):nth-child(2){animation-range:entry 8% entry 55%}
-    html:not(.js) :is(.bcard,.svc,.tri-item):nth-child(3){animation-range:entry 16% entry 65%}
   }
   @supports (animation-timeline:scroll()){
     .site::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;z-index:30;animation:progress linear both;animation-timeline:scroll(root)}
   }
 }
-@media (prefers-reduced-motion:reduce){
-  .btn-primary::after,.nav a::after{transition:none}
-  .particles{display:none}
-}
-
-/* ================= GSAP layer: preloader, page transitions, header, mega menu, tilt ================= */
-.curtain,.curtain-mark{position:fixed;z-index:60;pointer-events:none}
-.curtain{inset:0;background:var(--cur-bg);will-change:transform}
-.curtain-mark{inset:0;z-index:61;display:grid;place-items:center;font-family:var(--f-head),serif;font-weight:var(--head-weight,700);font-size:clamp(2rem,6vw,4rem);line-height:1;color:var(--cur-fg);opacity:0;text-align:center;padding:1rem}
-
-[data-site="website1"]{--cur-bg:var(--accent);--cur-fg:var(--accent-ink)}
-[data-site="website1"] .curtain{transform:translateY(100%)}
-[data-site="website1"].site .curtain-mark{font-style:italic}
-.preload [data-site="website1"] .curtain{transform:none;animation:cur-1 .85s cubic-bezier(.76,0,.24,1) 1.25s both}
-
-[data-site="website2"]{--cur-bg:var(--ink);--cur-fg:var(--bg)}
-[data-site="website2"] .curtain{transform:translateX(-100%)}
-.preload [data-site="website2"] .curtain{transform:none;animation:cur-2 .85s cubic-bezier(.76,0,.24,1) 1.25s both}
-
-[data-site="website3"]{--cur-bg:var(--cover-1-bg);--cur-fg:var(--bg)}
-[data-site="website3"] .curtain{inset:auto;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%;transform:scale(0)}
-.preload [data-site="website3"] .curtain{transform:scale(1);animation:cur-3 .9s cubic-bezier(.76,0,.24,1) 1.25s both}
-
-[data-site="website4"]{--cur-bg:var(--surface);--cur-fg:var(--accent-text)}
-[data-site="website4"] .curtain{transform:scaleY(0);transform-origin:50% 100%;border-block:1px solid var(--accent)}
-.preload [data-site="website4"] .curtain{transform:none;transform-origin:50% 0%;animation:cur-4 .85s cubic-bezier(.76,0,.24,1) 1.25s both}
+@media (prefers-reduced-motion:reduce){.btn::after,.nav a::after{transition:none}}
 
 /* header: hides on scroll down, returns on scroll up */
 .hdr{transition:transform .4s var(--ease)}
 .hdr[data-hidden]{transform:translateY(-100%)}
 
-/* buttons follow the pointer slightly; feature covers tilt in 3D */
-.btn{transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .15s ease,translate .3s var(--ease)}
-.btn-primary{translate:var(--mx,0) var(--my,0)}
-[data-tilt]{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r0,0deg));transition:transform .25s ease-out,box-shadow .3s ease}
-[data-site="website2"] .hero-cover .cover{--r0:2deg;transform:none}
-[data-site="website2"] .hero-cover .cover[data-tilt]{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg)}
 
 /* mega menu on Books */
 .nav-item{position:relative;display:flex;align-items:center}
@@ -155,14 +66,31 @@
   .menu[open] .menu-panel a:nth-child(4){animation-delay:.15s}
   .menu[open] .menu-panel a:nth-child(5){animation-delay:.2s}
 }
-@media (prefers-reduced-motion:reduce){.curtain,.curtain-mark{display:none}.hdr{transition:none}}
+@media (prefers-reduced-motion:reduce){.loader{display:none!important}.hdr{transition:none}}
 
-/* first-visit preloader: pure CSS so it never waits for JavaScript (and never delays LCP) */
-.preload .curtain-mark{animation:mark-in .5s .1s both,mark-out .35s 1.05s both}
-@keyframes mark-in{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
-@keyframes mark-out{from{opacity:1;translate:0 0}to{opacity:0;translate:0 -16px}}
-@keyframes cur-1{to{transform:translateY(-100%)}}
-@keyframes cur-2{to{transform:translateX(100%)}}
-@keyframes cur-3{to{transform:scale(0)}}
-@keyframes cur-4{to{transform:scaleY(0)}}
-.hdr[data-hidden] .mega{opacity:0;visibility:hidden;pointer-events:none}
+/* ================= first-visit loader (pure CSS, never waits for JavaScript) ================= */
+.loader{display:none;position:fixed;inset:0;z-index:60;place-items:center;background:var(--cur-bg);color:var(--cur-fg);pointer-events:none;text-align:center;padding:1.5rem}
+.preload .loader{display:grid;animation:loader-out .9s cubic-bezier(.76,0,.24,1) 1.75s both}
+.loader-inner{display:grid;gap:1.1rem;justify-items:center;width:min(100%,60rem)}
+.loader-brand{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;font-family:var(--f-head),serif;font-weight:var(--head-weight,700);font-size:clamp(2.2rem,7.5vw,4.6rem);line-height:1.1;letter-spacing:-.01em}
+.loader-word{display:inline-flex;white-space:nowrap}
+.loader-word>span{display:inline-block;opacity:0;animation:letter-in .7s var(--ease) both;animation-delay:calc(.12s + var(--i) * .045s)}
+.loader-tag{text-wrap:balance;font:500 1.05rem var(--f-body),serif;opacity:0;animation:fade-up .6s var(--ease) .75s both;max-width:26rem}
+.loader-bar{display:block;width:min(70%,16rem);height:3px;border-radius:3px;background:color-mix(in srgb,var(--cur-fg) 25%,transparent);overflow:hidden;opacity:0;animation:fade-up .4s ease .5s both}
+.loader-bar i{display:block;height:100%;background:var(--loader-bar,var(--cur-fg));transform-origin:left;transform:scaleX(0);animation:bar-fill 1.15s cubic-bezier(.65,0,.35,1) .6s both}
+@keyframes letter-in{from{opacity:0;translate:0 60%;rotate:4deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes fade-up{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes bar-fill{to{transform:scaleX(1)}}
+@keyframes loader-out{to{transform:translateY(-100%)}}
+
+[data-site="website1"]{--cur-bg:var(--accent);--cur-fg:var(--accent-ink);--loader-bar:var(--accent-ink)}
+[data-site="website1"] .loader-brand{font-style:italic}
+[data-site="website2"]{--cur-bg:var(--ink);--cur-fg:var(--bg);--loader-bar:var(--accent)}
+[data-site="website2"] .loader-word>span{animation-timing-function:cubic-bezier(.16,1,.3,1)}
+[data-site="website3"]{--cur-bg:var(--cover-1-bg);--cur-fg:var(--bg);--loader-bar:var(--cover-1-ac)}
+[data-site="website3"] .loader-word>span{animation-timing-function:cubic-bezier(.34,1.8,.5,1)}
+.preload [data-site="website3"] .loader{border-radius:0 0 50% 50% / 0 0 7rem 7rem}
+[data-site="website4"]{--cur-bg:var(--surface);--cur-fg:var(--ink);--loader-bar:var(--accent)}
+[data-site="website4"] .loader-brand{color:var(--accent-text);letter-spacing:.02em}
+.preload [data-site="website4"] .loader{animation-name:loader-out-4}
+@keyframes loader-out-4{to{transform:scaleY(0);transform-origin:50% 0}}

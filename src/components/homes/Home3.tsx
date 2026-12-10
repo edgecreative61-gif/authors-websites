@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { SiteConfig } from "@/content/types";
 import { Cover } from "../Cover";
-import { Particles } from "../Particles";
+import { BookCard } from "../BookCard";
 import { LatestPosts, pair } from "./shared";
 
 export function Home3({ site }: { site: SiteConfig }) {
@@ -10,31 +10,31 @@ export function Home3({ site }: { site: SiteConfig }) {
   return (
     <>
       <section className="hero h3-hero">
-        <Particles count={16} />
         <div className="wrap hero-in">
-          <h1 className="display">{site.heroTitle}</h1>
-          <p className="lede">{site.heroLine}</p>
-          <div className="actions">
-            <Link className="btn btn-primary" href={`/${site.id}/books`}>Meet the books</Link>
-            <Link className="btn btn-quiet" href="#join">Join the Hollow Oak Post</Link>
+          <div className="hero-copy">
+            <h1 className="display">{site.heroTitle}</h1>
+            <p className="lede">{site.heroLine}</p>
+            <div className="actions">
+              <Link className="btn btn-primary" href={`/${site.id}/books`}>Meet the books</Link>
+              <Link className="btn btn-quiet" href="#join">Join the Hollow Oak Post</Link>
+            </div>
           </div>
-          <div className="shelf">
-            {b.map((book) => (
-              <Link key={book.slug} href={`/${site.id}/books/${book.slug}`} className="shelf-item" aria-label={book.title}>
-                <Cover book={book} site={site} size="md" />
-              </Link>
-            ))}
+          <div className="arch-wrap">
+            <Link className="arch" href={`/${site.id}/books/${b[0].slug}`} aria-label={b[0].title}>
+              <Cover book={b[0]} site={site} size="lg" />
+            </Link>
+            <span className="arch-tag">New: Book {b[0].order}</span>
           </div>
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="new-h">
-        <div className="wrap new-grid">
-          <Cover book={b[2]} site={site} size="lg" />
-          <div>
-            <h2 id="new-h" className="h2">{b[2].title}</h2>
-            <p className="lede">{b[2].blurb}</p>
-            <Link className="btn btn-primary" href="#join">Tell me when it is out</Link>
+      <section className="sec" aria-labelledby="shelf-h">
+        <div className="wrap">
+          <h2 id="shelf-h" className="h2">The Hollow Oak Tales</h2>
+          <div className="books-grid">
+            {b.map((book) => (
+              <BookCard key={book.slug} book={book} site={site} />
+            ))}
           </div>
         </div>
       </section>

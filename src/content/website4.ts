@@ -116,6 +116,7 @@ export const website4: SiteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   extras: {
+    announce: "The final book, The Last Ember, is in progress. Join the Ashen Court for the map of Veyra.",
     realms: ["The Ashen Reach|A scorched kingdom ruled from a court of smoke and old grudges.", "The Salt Realms|Harbour queens who trade in oaths, ships and secrets.", "The Hollow Peaks|Cold mountains where the oldest magic still sleeps."],
   },
 };
