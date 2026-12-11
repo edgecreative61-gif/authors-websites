@@ -1,6 +1,5 @@
 import Link from "next/link";
 import FogStage from "@/components/FogStage";
-import CipherText from "@/components/CipherText";
 import Flashlight from "@/components/Flashlight";
 import Magnetic from "@/components/Magnetic";
 import Pic from "@/components/Pic";
@@ -15,7 +14,7 @@ export default function Home() {
         <FogStage />
         <div className="relative z-10 mx-auto w-full max-w-6xl pt-24">
           <p className="mono text-[#e24b4b]">Noir thrillers by {author.name}</p>
-          <CipherText as="h1" text="Every street keeps a secret." className="mt-5 block max-w-4xl text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.98]" />
+          <h1 className="mt-5 block max-w-4xl text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.98]">Every street keeps a secret.</h1>
           <p className="mt-6 max-w-lg text-lg opacity-80">Fog, glass, ciphers and the people who would rather you never looked closer. Four standalone thrillers for long nights.</p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Magnetic><Link href="/the-vault" className="btn-main">Open the vault</Link></Magnetic>
